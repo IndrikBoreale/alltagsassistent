@@ -6,6 +6,14 @@ them by hand in feature PRs.
 
 <!-- releases -->
 
+## 0.4.0 (2026-12-09)
+
+### Features
+
+- Add ki-einstieg skill: AI starter coach for newcomers (PR #25)
+- Add restekueche skill: suggest dishes from leftovers at home (PR #28)
+- Add reise-planen skill: trip plan with daily schedule, budget estimate and packing list (PR #29)
+
 ## 0.3.0 (2026-12-09)
 
 ### Features
