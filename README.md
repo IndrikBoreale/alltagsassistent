@@ -8,6 +8,7 @@ with `<...>` / `OWNER`.
 ## Assistenten
 
 - `menueplan-erstellen` – plant dein Essen für eine Woche als Tabelle und merkt sich deine Vorlieben. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
+- `einkaufsliste` – macht aus deinem Essensplan eine Einkaufsliste nach Supermarkt-Abteilungen und zieht ab, was du schon da hast. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
 
 ## What it gives you
 
