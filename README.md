@@ -12,8 +12,9 @@ Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claud
 - `abos-und-vertraege` – sammelt deine Abos und Verträge in einer Tabelle mit Kosten und Kündigungsterminen, zeigt Sparmöglichkeiten und entwirft Kündigungen. Siehe [Anleitung](docs/anleitung/abos-und-vertraege.md).
 - `ki-einstieg` – hilft dir beim Einstieg in die KI: fragt nach deinem Alltag, zeigt dir, wobei Claude helfen kann und wie du gute Fragen stellst. Siehe [Anleitung](docs/anleitung/ki-einstieg.md).
 - `restekueche` – schlägt dir Gerichte aus dem vor, was du noch zu Hause hast, verbraucht zuerst, was bald schlecht wird, und gibt dir ein kurzes Rezept. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md#resteküche).
+- `reise-planen` – plant deine Reise mit Tagesplan, Budgetschätzung und Packliste, ohne etwas zu buchen. Siehe [Anleitung](docs/anleitung/reise-planen.md).
 
-Weitere folgen: Reisen und Familienkalender.
+Weitere folgen: Familienkalender.
 
 ## Installation in 3 Schritten
 
