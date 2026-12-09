@@ -82,6 +82,15 @@ class SkillTests(unittest.TestCase):
         errors = check_skills.check_skill(d)
         self.assertTrue(any("## Grundregeln" in e for e in errors), errors)
 
+    def test_english_heading_required_for_english_set(self):
+        d = self.make_skill()
+        errors = check_skills.check_skill(d, heading="Ground rules")
+        self.assertTrue(any("## Ground rules" in e for e in errors), errors)
+
+    def test_english_heading_passes(self):
+        d = self.make_skill(text=skill_md(body="## Ground rules\n\n- Rule\n"))
+        self.assertEqual(check_skills.check_skill(d, heading="Ground rules"), [])
+
     def test_missing_tests_md(self):
         d = self.make_skill(tests=False)
         errors = check_skills.check_skill(d)
@@ -167,6 +176,50 @@ class RepoTests(unittest.TestCase):
         self.build(readme="[x](docs/fehlt.md)\n", with_skill=False)
         errors = check_skills.check_repo(self.root)
         self.assertTrue(any("docs/fehlt.md" in e for e in errors), errors)
+
+
+class EnglishSetTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name)
+        (self.root / "docs" / "anleitung").mkdir(parents=True)
+        (self.root / "en" / "docs" / "guide").mkdir(parents=True)
+        (self.root / "docs" / "anleitung" / "start.md").write_text("x\n", encoding="utf-8")
+
+    def build(self, heading="Ground rules", readme="# R\n\n- meal-plan\n", guide="meal-plan\n"):
+        (self.root / "README.md").write_text(readme, encoding="utf-8")
+        (self.root / "en" / "docs" / "guide" / "start.md").write_text(guide, encoding="utf-8")
+        d = self.root / "en" / "skills" / "meal-plan"
+        d.mkdir(parents=True)
+        body = f"## {heading}\n\n- Rule\n"
+        (d / "SKILL.md").write_text(skill_md("meal-plan", "Plans meals.", body), encoding="utf-8")
+        (d / "tests.md").write_text("# Tests\n", encoding="utf-8")
+
+    def test_english_skill_ok(self):
+        self.build()
+        self.assertEqual(check_skills.check_repo(self.root), [])
+
+    def test_english_skill_with_german_heading_fails(self):
+        self.build(heading="Grundregeln")
+        errors = check_skills.check_repo(self.root)
+        self.assertTrue(any("meal-plan" in e and "## Ground rules" in e for e in errors), errors)
+
+    def test_english_skill_not_in_guide(self):
+        self.build(guide="nothing\n")
+        (self.root / "docs" / "anleitung" / "start.md").write_text("meal-plan\n", encoding="utf-8")
+        errors = check_skills.check_repo(self.root)
+        self.assertTrue(any("meal-plan" in e and "en/docs/guide" in e for e in errors), errors)
+
+    def test_english_skill_not_in_readme(self):
+        self.build(readme="# R\n")
+        errors = check_skills.check_repo(self.root)
+        self.assertTrue(any("meal-plan" in e and "README" in e for e in errors), errors)
+
+    def test_broken_link_in_english_guide(self):
+        self.build(guide="meal-plan\n\n[bad](gone.md)\n")
+        errors = check_skills.check_repo(self.root)
+        self.assertTrue(any("en/docs/guide/start.md" in e and "gone.md" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

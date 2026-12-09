@@ -31,4 +31,4 @@ Der Alltagsassistent wird ohne jede Gewähr bereitgestellt. Prüfe jeden Entwurf
 
 ## For contributors (English)
 
-This repository follows the starter-kit rules in [CLAUDE.md](CLAUDE.md). Run the local checks with `python scripts/check.py`. Add new skills with the `new-skill` skill and [docs/skill-vorlage.md](docs/skill-vorlage.md). Releases are described in [docs/releasing.md](docs/releasing.md). See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+This repository follows the starter-kit rules in [CLAUDE.md](CLAUDE.md). Run the local checks with `python scripts/check.py`. Add new skills with the `new-skill` skill and [docs/skill-vorlage.md](docs/skill-vorlage.md). Releases are described in [docs/releasing.md](docs/releasing.md). The English skill set (`en/`, plugin `everyday-assistant`) is described in [docs/features/multilingual.md](docs/features/multilingual.md). See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

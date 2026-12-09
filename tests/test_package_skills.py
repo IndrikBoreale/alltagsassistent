@@ -61,6 +61,36 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(package_skills.build_zips(empty, out, "0.1.0"), [])
         self.assertFalse(out.exists())
 
+    def add_english_skill(self, root):
+        d = root / "en" / "skills" / "meal-plan"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text("---\nname: meal-plan\n---\n", encoding="utf-8")
+        (d / "tests.md").write_text("# Tests\n", encoding="utf-8")
+
+    def test_english_set_gets_own_prefix_and_bundle(self):
+        self.add_english_skill(self.root)
+        names = [p.name for p in package_skills.build_zips(self.root, self.out, "0.1.0")]
+        self.assertEqual(
+            names,
+            [
+                "alltagsassistent-good-skill-0.1.0.zip",
+                "alltagsassistent-second-skill-0.1.0.zip",
+                "alltagsassistent-0.1.0.zip",
+                "everyday-assistant-meal-plan-0.1.0.zip",
+                "everyday-assistant-0.1.0.zip",
+            ],
+        )
+        with zipfile.ZipFile(self.out / "everyday-assistant-0.1.0.zip") as z:
+            self.assertEqual(z.namelist(), ["meal-plan/SKILL.md"])
+
+    def test_english_only_repo(self):
+        root = self.tmp / "en-only"
+        self.add_english_skill(root)
+        names = [p.name for p in package_skills.build_zips(root, self.out, "0.1.0")]
+        self.assertEqual(
+            names, ["everyday-assistant-meal-plan-0.1.0.zip", "everyday-assistant-0.1.0.zip"]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

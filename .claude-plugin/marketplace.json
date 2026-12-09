@@ -7,7 +7,12 @@
     {
       "name": "alltagsassistent",
       "source": "./",
-      "description": "Kostenlose Alltagsassistenten für Claude: Menüplan und Einkaufsliste – weitere Assistenten folgen. Immer mit Bestätigung, bevor etwas gesendet oder gebucht wird."
+      "description": "Kostenlose Alltagsassistenten für Claude: Menüplan, Einkaufsliste, Behördenbriefe verstehen sowie Abos und Verträge im Blick. Immer mit Bestätigung, bevor etwas gesendet oder gebucht wird."
+    },
+    {
+      "name": "everyday-assistant",
+      "source": "./en",
+      "description": "Free everyday assistants for Claude, in English: meal planning and shopping lists, more to follow. Always asks for your confirmation before anything is sent or booked."
     }
   ]
 }
