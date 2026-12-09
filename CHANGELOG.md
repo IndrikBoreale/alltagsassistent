@@ -6,6 +6,13 @@ them by hand in feature PRs.
 
 <!-- releases -->
 
+## 0.2.0 (2026-12-09)
+
+### Features
+
+- Add brief-erklaeren skill that explains official letters and drafts replies (PR #16)
+- Add abos-und-vertraege skill for subscription and contract overviews (PR #19)
+
 ## 0.1.0 (2026-12-09)
 
 ### Features
