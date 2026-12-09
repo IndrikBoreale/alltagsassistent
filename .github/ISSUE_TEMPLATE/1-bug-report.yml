@@ -1,36 +1,37 @@
-name: Bug report
-description: Something does not work as expected.
+name: Assistent hat etwas Falsches getan
+description: Ein Assistent hat sich nicht so verhalten, wie er sollte.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Never paste API keys, passwords or other private data here.
-  - type: textarea
-    id: what
-    attributes:
-      label: What happened
-      description: What you did, what you expected and what happened instead. Include the error message if there is one.
-    validations:
-      required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to reproduce
-      placeholder: |
-        1. Open X.
-        2. Click Y.
-  - type: input
-    id: version
-    attributes:
-      label: Version
-      description: The release you use, or the top entry in `CHANGELOG.md`.
-    validations:
-      required: true
+        Danke für deine Meldung. Bitte füge keine persönlichen Daten, Passwörter oder Zahlungsdaten ein.
   - type: dropdown
-    id: os
+    id: assistant
     attributes:
-      label: Operating system
-      options: [Windows, macOS, Linux]
+      label: Welcher Assistent?
+      options:
+        - menueplan-erstellen
+        - einkaufsliste
+        - anderer
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: Was hast du geschrieben?
+      description: Dein Satz oder deine Frage an den Assistenten.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: Was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hättest du erwartet?
     validations:
       required: true

@@ -1,6 +1,6 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security problem
+  - name: Sicherheitsproblem
     # Enable "Private vulnerability reporting" in Settings > Code security.
     url: https://github.com/IndrikBoreale/alltagsassistent/security/advisories/new
-    about: Report security problems privately, not as a public issue.
+    about: Sicherheitsprobleme bitte privat melden, nicht als öffentliches Issue.

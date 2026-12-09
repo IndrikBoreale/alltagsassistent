@@ -34,6 +34,11 @@ To release, the owner merges the release PR. The workflow then tags `vX.Y.Z` on 
 publishes a GitHub Release with the changelog section as notes. Like every PR, only the owner
 merges it; it is never merged automatically.
 
+In the same step the workflow runs `scripts/package_skills.py` and attaches the skill ZIPs to
+the Release: `alltagsassistent-<skill>-<version>.zip` per skill plus `alltagsassistent-<version>.zip`
+with all skills. Each ZIP has `<skill>/SKILL.md` at its root (the layout the Claude app needs for
+upload); `tests.md` is left out. Build them locally with `python scripts/package_skills.py dist <version>`.
+
 The first release is `first_release` from `scripts/project.toml`; PRs merged before labels
 existed are listed under "Other changes" and count as a patch.
 

@@ -1,15 +1,20 @@
-name: Idea
-description: Suggest a feature or an improvement.
+name: Idee für einen Assistenten
+description: Ein Vorschlag für einen neuen Assistenten oder eine Verbesserung.
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Idee. Bitte füge keine persönlichen Daten ein.
   - type: textarea
     id: goal
     attributes:
-      label: What you want to achieve
-      description: Describe your goal, not only the solution you have in mind.
+      label: Was möchtest du erreichen?
+      description: Beschreibe deine Aufgabe im Alltag, nicht nur die Lösung, die du dir vorstellst.
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: Your idea
+      label: Deine Idee
+      description: Wie könnte der Assistent helfen? Was soll er immer erst mit dir abstimmen?
