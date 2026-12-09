@@ -1,6 +1,6 @@
 {
   "name": "everyday-assistant",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Free everyday assistants for Claude, in English: meal planning and shopping lists, more to follow. Always asks for your confirmation before anything is sent or booked.",
   "author": {
     "name": "IndrikBoreale"
