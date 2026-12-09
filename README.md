@@ -10,8 +10,9 @@ Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claud
 - `einkaufsliste` – macht aus deinem Essensplan eine Einkaufsliste nach Supermarkt-Abteilungen und zieht ab, was du schon da hast. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
 - `brief-erklaeren` – erklärt Briefe von Amt, Versicherung oder Vermieter in einfacher Sprache, findet Fristen und entwirft eine Antwort. Siehe [Anleitung](docs/anleitung/brief-erklaeren.md).
 - `abos-und-vertraege` – sammelt deine Abos und Verträge in einer Tabelle mit Kosten und Kündigungsterminen, zeigt Sparmöglichkeiten und entwirft Kündigungen. Siehe [Anleitung](docs/anleitung/abos-und-vertraege.md).
+- `ki-einstieg` – hilft dir beim Einstieg in die KI: fragt nach deinem Alltag, zeigt dir, wobei Claude helfen kann und wie du gute Fragen stellst. Siehe [Anleitung](docs/anleitung/ki-einstieg.md).
 
-Weitere folgen: Einstieg in die KI, Resteküche, Reisen und Familienkalender.
+Weitere folgen: Resteküche, Reisen und Familienkalender.
 
 ## Installation in 3 Schritten
 
