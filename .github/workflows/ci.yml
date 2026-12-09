@@ -1,6 +1,6 @@
 name: CI
 
-# Skill project: later tasks add the skill checker and tests to the `skills` job.
+# Skill project: one job runs the same steps as the `skills` area in scripts/project.toml.
 # Keep the steps in sync with scripts/project.toml, so `scripts/check` runs what CI runs.
 # Every job is skipped in the template repository itself (`is_template`).
 on:
@@ -27,3 +27,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -c "import json;json.load(open('.claude-plugin/plugin.json'));json.load(open('.claude-plugin/marketplace.json'))"
+      - run: python -m unittest discover -s tests -q
+      - run: python scripts/check_skills.py
+      - run: python scripts/check_size.py
