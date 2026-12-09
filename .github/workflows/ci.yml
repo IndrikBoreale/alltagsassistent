@@ -1,8 +1,7 @@
 name: CI
 
-# EXAMPLE for a repo with a Python backend (uv) and a Node frontend. Keep the structure,
-# replace the jobs with your stack. Keep the area names and paths in sync with
-# [check] in scripts/project.toml, so `scripts/check` runs what CI runs.
+# Skill project: later tasks add the skill checker and tests to the `skills` job.
+# Keep the steps in sync with scripts/project.toml, so `scripts/check` runs what CI runs.
 # Every job is skipped in the template repository itself (`is_template`).
 on:
   pull_request:
@@ -19,102 +18,12 @@ permissions:
   pull-requests: read
 
 jobs:
-  # Decides which jobs run. On a push to main every job runs regardless.
-  changes:
-    if: ${{ !github.event.repository.is_template }}
-    runs-on: ubuntu-latest
-    outputs:
-      backend: ${{ steps.filter.outputs.backend }}
-      frontend: ${{ steps.filter.outputs.frontend }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4.0.3
-        id: filter
-        with:
-          filters: |
-            shared: &shared
-              - .github/workflows/ci.yml
-              - scripts/**
-            backend:
-              - *shared
-              - backend/**
-              - README.md
-              - docs/**
-            frontend:
-              - *shared
-              - frontend/**
-
-  # Repo-wide checks that are cheap: file size limit, consistent version numbers.
-  repo:
+  skills:
     if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: python3 scripts/check_size.py
-      - run: python3 scripts/release.py check
-
-  backend:
-    needs: changes
-    if: ${{ !github.event.repository.is_template && (github.event_name == 'push' || needs.changes.outputs.backend == 'true') }}
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-python@v6
         with:
-          enable-cache: true
-          cache-dependency-glob: backend/uv.lock
-      - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      # pytest-xdist: tests run in parallel, so they must not share state.
-      - run: uv run pytest -q -n auto --durations=15
-
-  frontend:
-    needs: changes
-    if: ${{ !github.event.repository.is_template && (github.event_name == 'push' || needs.changes.outputs.frontend == 'true') }}
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-
-  # End-to-end tests against an offline fake of every paid or external service
-  # (never a real API call in CI). Too slow for scripts/check, so only here.
-  e2e:
-    needs: changes
-    if: ${{ !github.event.repository.is_template && (github.event_name == 'push' || needs.changes.outputs.frontend == 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: playwright-report
-          path: |
-            frontend/playwright-report/
-            frontend/test-results/
-          retention-days: 7
+          python-version: "3.12"
+      - run: python -c "import json;json.load(open('.claude-plugin/plugin.json'));json.load(open('.claude-plugin/marketplace.json'))"

@@ -66,15 +66,10 @@ why = "contribution or issue process changed"
 
 [release]
 # Every file that carries the version. `pattern` must have three groups; group 2 is the version.
-first_release = "1.0.0"
+first_release = "0.1.0"
 branch = "release/next"
 version_files = [
-  { path = "backend/pyproject.toml", pattern = '^(version = ")([^"]+)(")' },
-  { path = "frontend/package.json", pattern = '^(  "version": ")([^"]+)(")' },
+  { path = ".claude-plugin/plugin.json", pattern = '^(  "version": ")([^"]+)(")' },
 ]
 # Shell commands run after the version files are written (lock files carry the version too).
-# The release workflow must set up the tools they need.
-post_bump = [
-  # "cd backend && uv lock",
-  # "cd frontend && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
-]
+post_bump = []
