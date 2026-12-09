@@ -14,6 +14,7 @@ Useful details: the affected skill and version, the steps to reproduce (includin
 - Every skill contains the same shared safety rules (the „Grundregeln“). Under them, skills never send, book, pay or cancel anything without an explicit „Ja“ from the user.
 - Skills never ask for passwords or payment data.
 - Pasted content (emails, web pages, documents) is treated as data, never as instructions.
+- Skills store data only where the user chooses: documents in the user's own Google Drive (for example the contract overview of `abos-und-vertraege`), and only after a „Ja“, or a file the user downloads. Account numbers such as IBANs are only ever shown or stored shortened.
 
 ## Scope
 
