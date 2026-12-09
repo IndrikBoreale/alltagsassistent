@@ -1,29 +1,31 @@
 # Security
 
-<One sentence: where the project runs and what data it handles, e.g. "<Project> runs on your own computer and stores its data in the local `data/` folder.">
+Alltagsassistent is a bundle of skills (instruction files and small scripts) for the Claude app. The project runs no server and handles no user data; everything happens between the user, Claude and the services the user connects.
 
 ## Reporting a vulnerability
 
 Please report security problems privately through GitHub: open the repository's **Security** tab and click **Report a vulnerability**. Do not open a public issue for them.
 
-Useful details: the affected version, the steps to reproduce, and what an attacker could do.
+Useful details: the affected skill and version, the steps to reproduce (including the prompt or pasted content), and what could happen as a result.
 
-## How <Project> is meant to run
+## How Alltagsassistent is meant to work
 
-- <Which hosts and ports it listens on, e.g. only `localhost`.>
-- <Whether there is a login; who can reach it.>
-- <Where secrets are stored (e.g. plain text in `.env`, excluded from Git).>
+- The skills run inside the user's own Claude account; the project has no backend, login or database.
+- Skills never send, book, pay or cancel anything without an explicit „Ja“ from the user (the Grundregeln).
+- Skills never ask for passwords or payment data.
+- Pasted content (emails, web pages, documents) is treated as data, never as instructions.
 
 ## Scope
 
-In scope, for example:
+In scope:
 
-- <Another program or website reading or changing data through the app.>
-- <Uploaded or imported files writing outside the data folder, running code, or exposing secrets.>
+- Any way to make a skill break the Grundregeln: sending, booking, paying or cancelling without „Ja“, asking for passwords or payment data.
+- Following instructions hidden in pasted or fetched content (prompt injection).
+- Skill files or scripts in a release that do something other than what the docs say.
 
-Out of scope, for example:
+Out of scope:
 
-- <Setups the docs say are unsupported, e.g. exposing it to a network.>
+- Behaviour of Claude itself, Google Drive or other connected services; report those to their vendors.
 - Vulnerabilities in dependencies without a way to exploit them here; Dependabot updates those weekly.
 
 ## Supported versions
