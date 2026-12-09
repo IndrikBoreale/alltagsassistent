@@ -1,0 +1,80 @@
+# One config file for scripts/check.py, scripts/check_size.py and scripts/release.py.
+# Adjust every section to your project's layout. Paths are relative to the repo root,
+# patterns are Python regexes matched against repo-relative paths with forward slashes.
+
+[check]
+# Changes to these files run every area's checks.
+shared = ['^\.github/workflows/ci\.yml$', '^scripts/(check\.(sh|ps1|py)|check_size\.py|project\.toml)$']
+
+# One table per area. An area runs when a changed path matches one of its `paths`
+# (or a `shared` file changed). `steps` are [name, folder, command...]; they run in order.
+# `needs` names other areas whose changes also trigger this one (e.g. a frontend that
+# generates types from the backend).
+[[check.areas]]
+name = "backend"
+paths = ['^backend/', '^README\.md$', '^docs/']
+steps = [
+  ["ruff format", "backend", "uv", "run", "ruff", "format", "--check", "."],
+  ["ruff check", "backend", "uv", "run", "ruff", "check", "."],
+  ["pytest", "backend", "uv", "run", "pytest", "-q"],
+]
+
+[[check.areas]]
+name = "frontend"
+paths = ['^frontend/']
+needs = []
+# Runs `npm ci` first when this folder is missing.
+install_if_missing = ["frontend/node_modules", "frontend", "npm", "ci"]
+steps = [
+  ["lint", "frontend", "npm", "run", "lint"],
+  ["build", "frontend", "npm", "run", "build"],
+]
+
+[size]
+# PR size in "logic lines": added + deleted lines in these paths, minus `tests` and `other`.
+logic = ['^backend/app/.*\.py$', '^frontend/src/.*\.(ts|tsx|css)$']
+tests = ['(^|/)tests?/', '\.test\.[jt]sx?$', '\.spec\.[jt]sx?$', '(^|/)e2e/']
+other = ['/(i18n|locales|prompts|migrations)/']
+# Bands: up to `one_pr` one PR; up to `review_guide` add a review guide; above, split.
+one_pr = 600
+review_guide = 900
+
+# Source file size limit (scripts/check_size.py). Bytes counted with LF line endings.
+max_bytes = 15000
+roots = ['backend/app', 'backend/tests', 'frontend/src', 'scripts']
+extensions = ['.py', '.ts', '.tsx', '.js', '.mjs', '.css']
+skip_dirs = ['node_modules', '.venv', '__pycache__', 'dist', 'build', '.pytest_cache', '.ruff_cache']
+skip_files = []
+# Existing files over the limit: they only warn. Split them in a mechanical PR, then remove them here.
+allowlist = []
+
+# Changed file -> document that may need an update. Hints only, never fail.
+[[docs_hints]]
+pattern = '^backend/app/config\.py$'
+doc = "README.md"
+why = "settings changed: configuration table"
+
+[[docs_hints]]
+pattern = '^backend/app/main\.py$'
+doc = "SECURITY.md"
+why = "app setup changed: CORS, host, ports"
+
+[[docs_hints]]
+pattern = '^(\.github/workflows/close-external-prs\.yml|\.github/ISSUE_TEMPLATE/.*)$'
+doc = "CONTRIBUTING.md"
+why = "contribution or issue process changed"
+
+[release]
+# Every file that carries the version. `pattern` must have three groups; group 2 is the version.
+first_release = "1.0.0"
+branch = "release/next"
+version_files = [
+  { path = "backend/pyproject.toml", pattern = '^(version = ")([^"]+)(")' },
+  { path = "frontend/package.json", pattern = '^(  "version": ")([^"]+)(")' },
+]
+# Shell commands run after the version files are written (lock files carry the version too).
+# The release workflow must set up the tools they need.
+post_bump = [
+  # "cd backend && uv lock",
+  # "cd frontend && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
+]

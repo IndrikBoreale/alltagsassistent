@@ -1,0 +1,40 @@
+# Dependabot version updates. Weekly, minor and patch updates grouped into one PR per
+# ecosystem; major updates come as single PRs. Every PR gets release:none so the
+# "Release label" check passes; relabel it to release:patch if it fixes a security alert
+# or changes something users notice. Rules: docs/releasing.md.
+# Only github-actions is active in the template. Uncomment and adjust the other ecosystems
+# (`package-ecosystem`, `directory`) once your project has them.
+version: 2
+updates:
+  # - package-ecosystem: uv
+  #   directory: /backend
+  #   schedule:
+  #     interval: weekly
+  #     day: monday
+  #   open-pull-requests-limit: 5
+  #   labels: ["release:none"]
+  #   groups:
+  #     backend-minor-patch:
+  #       update-types: [minor, patch]
+
+  # - package-ecosystem: npm
+  #   directory: /frontend
+  #   schedule:
+  #     interval: weekly
+  #     day: monday
+  #   open-pull-requests-limit: 5
+  #   labels: ["release:none"]
+  #   groups:
+  #     frontend-minor-patch:
+  #       update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: ["release:none"]
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

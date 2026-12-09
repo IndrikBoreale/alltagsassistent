@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    # Replace OWNER/REPO. Enable "Private vulnerability reporting" in Settings > Code security.
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Report security problems privately, not as a public issue.

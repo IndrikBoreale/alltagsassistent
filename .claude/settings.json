@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/package-lock.json)",
+      "Read(**/uv.lock)",
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/yarn.lock)",
+      "Read(**/poetry.lock)",
+      "Read(**/Cargo.lock)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "GIT_TERMINAL_PROMPT=0 git fetch -q origin main 2>/dev/null; n=$(git rev-list --count HEAD..origin/main 2>/dev/null); [ \"${n:-0}\" -gt 0 ] 2>/dev/null && echo \"Warning: this branch is $n commit(s) behind origin/main. Rebase onto origin/main before the final push.\"; exit 0",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
