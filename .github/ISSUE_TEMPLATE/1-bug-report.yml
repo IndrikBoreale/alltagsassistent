@@ -20,6 +20,10 @@ body:
         - reise-planen
         - meal-plan
         - shopping-list
+        - leftovers
+        - trip-planner
+        - subscriptions
+        - ai-getting-started
         - anderer
     validations:
       required: true

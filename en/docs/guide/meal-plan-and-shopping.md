@@ -1,4 +1,4 @@
-# Meal planning and shopping
+# Meal planning, shopping and leftovers
 
 Not installed yet? See the [installation guide](installation.md).
 
@@ -37,3 +37,21 @@ It never orders anything. If you need the list in a grocery app, you get it as p
 
 - **With Google Drive:** the assistant creates a document "Everyday Assistant – Shopping List". Before it overwrites anything, it shows you the change and asks.
 - **Without Google Drive:** you get the list as a file `shopping-list.md` to download (or as text to copy). The assistant doesn't save anything then.
+
+## Leftovers
+
+The `leftovers` assistant helps when there's still food at home and you don't know what to make of it. Type what you have or send a photo of your fridge. It suggests two or three dishes and uses up first what will go bad soon. Each dish shows what it uses up and what you're missing (a few small things at most). Pick one and you get a short recipe.
+
+It assumes you have salt, pepper, oil, flour, sugar and onions. If you already have a meal plan, it uses the preferences from it (people, diet, allergies) without asking again. Otherwise it asks briefly. Food you're not sure is still good won't be part of the plan.
+
+It never orders anything. If something is missing, it asks whether to add it to your shopping list or gives you the missing ingredients as text to copy.
+
+### What you can write
+
+- "I still have zucchini, rice and feta. What can I cook tonight?"
+- "What can I make from my fridge?" (with a photo)
+- "Use up my leftovers, but vegetarian and in 20 minutes, please."
+
+### Where anything is saved
+
+The leftovers assistant doesn't save anything. The recipe is in the chat; on request you get it as a file `recipe.md` to download. Missing ingredients only go on your shopping list after your "yes".
