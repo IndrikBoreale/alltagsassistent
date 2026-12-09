@@ -5,6 +5,11 @@ Claude Code with one human owner who reviews and merges. Extracted from BookForg
 stack-neutral: every project-specific value lives in `scripts/project.toml` or is marked
 with `<...>` / `OWNER`.
 
+## Assistenten
+
+- `menueplan-erstellen` – plant dein Essen für eine Woche als Tabelle und merkt sich deine Vorlieben. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
+- `einkaufsliste` – macht aus deinem Essensplan eine Einkaufsliste nach Supermarkt-Abteilungen und zieht ab, was du schon da hast. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
+
 ## What it gives you
 
 | Concern | Files | What it does |
