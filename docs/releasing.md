@@ -34,8 +34,9 @@ To release, the owner merges the release PR. The workflow then tags `vX.Y.Z` on 
 publishes a GitHub Release with the changelog section as notes. Like every PR, only the owner
 merges it; it is never merged automatically.
 
-In the same step the workflow runs `scripts/package_skills.py` and attaches the skill ZIPs to
-the Release: `alltagsassistent-<skill>-<version>.zip` per skill plus `alltagsassistent-<version>.zip`
+Before it creates the Release, the workflow runs `scripts/package_skills.py` and passes the
+skill ZIPs to `gh release create`. A failing packager therefore stops the run before any tag or
+Release exists, and a re-run retries the whole release. The ZIPs are `alltagsassistent-<skill>-<version>.zip` per skill plus `alltagsassistent-<version>.zip`
 with all skills. Each ZIP has `<skill>/SKILL.md` at its root (the layout the Claude app needs for
 upload); `tests.md` is left out. Build them locally with `python scripts/package_skills.py dist <version>`.
 
