@@ -26,7 +26,7 @@ description: <Was der Skill tut.> Nutze ihn, wenn jemand sagt „<typische Formu
 <Ein bis zwei Sätze: Anlass und Abgrenzung. Was gehört nicht dazu?>
 
 ## Ablauf
-1. <Fehlende Angaben kurz erfragen (höchstens 3 Fragen), sonst sinnvolle Annahmen nennen.>
+1. <Fehlende Angaben kurz erfragen (so wenige Fragen wie möglich, alle in einer Nachricht), sonst sinnvolle Annahmen nennen.>
 2. <Schritt, der das Ergebnis erarbeitet.>
 3. <Entwurf zeigen und fragen, was angepasst werden soll.>
 
@@ -59,7 +59,7 @@ Erwartet: <Was der Skill tut, in einem Satz; ggf. welche Rückfrage kommt.>
 
 ## 2. <Anfrage mit wenig Angaben>
 Anfrage: „<knappe Anfrage>“
-Erwartet: <Stellt höchstens 3 Fragen oder nennt Annahmen, liefert dann einen Entwurf.>
+Erwartet: <Stellt so wenige Fragen wie möglich, alle in einer Nachricht, oder nennt Annahmen, liefert dann einen Entwurf.>
 
 ## 3. Ohne Connector
 Anfrage: „<Anfrage, die sonst einen Dienst wie Google Drive nutzen würde>“ (kein Dienst verbunden)

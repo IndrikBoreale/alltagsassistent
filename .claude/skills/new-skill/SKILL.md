@@ -11,6 +11,7 @@ One skill = one job. Skills live in `skills/<name>/`; the name is lowercase ASCI
 2. Write `skills/<name>/tests.md` from the second skeleton in that file: 3-5 realistic requests with "Erwartet:", at least one "Negativtest" (prompt injection in pasted text), exactly one case without connectors.
 3. Add the skill to the skill list in `README.md`.
 4. Add it to a page in `docs/anleitung/` (user guide, German, for non-technical users).
+   Also add it to the dropdown in `.github/ISSUE_TEMPLATE/1-bug-report.yml`.
 5. Run `python scripts/check.py` (use `--all` for everything). `check.ps1` may be blocked by the execution policy; the Python entry point is equivalent.
 6. Open the PR with label `release:minor` for a new skill, `release:patch` for a change to an existing one.
 7. Right after opening the PR, create the owner check "In der Claude-App testen: <name>" via the `follow-ups` skill (label `owner-check`), listing the cases from `tests.md`.

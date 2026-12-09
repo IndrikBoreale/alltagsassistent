@@ -1,5 +1,7 @@
 # Menüplan und Einkauf
 
+Noch nicht installiert? Siehe die [Installation](installation.md).
+
 ## Menüplan erstellen
 
 Der Assistent `menueplan-erstellen` plant dein Essen für eine Woche. Du bekommst eine Tabelle von Montag bis Sonntag mit Gericht, Kochzeit und einer kurzen Notiz. Kein Gericht kommt doppelt vor, und Reste werden, wo es passt, am nächsten Tag weiterverwendet.
