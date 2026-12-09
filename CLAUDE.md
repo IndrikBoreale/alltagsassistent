@@ -41,7 +41,7 @@
 - No generated files are committed; `dist/` (skill packages from `scripts/package_skills.py`) is build output and ignored.
 - New skill: the `new-skill` skill.
 - `README.md`: update it in the same PR when a change adds, removes or renames a user-visible feature, a configuration variable, a requirement or a setup step.
-- `SECURITY.md`: update it when a change affects what is reachable from outside (host, ports, CORS, a login), how secrets are stored, or which versions get fixes. `CONTRIBUTING.md`: when the issue or pull request process changes.
+- `SECURITY.md`: update it when a change affects what is reachable from outside (the Grundregeln block, what a skill may do on the user's behalf, or what data a skill stores), how secrets are stored, or which versions get fixes. `CONTRIBUTING.md`: when the issue or pull request process changes.
 - `scripts/check` prints "Docs to check" for changes that usually need a doc update; answer them in the PR's `Docs` line.
 
 ## Where code lives

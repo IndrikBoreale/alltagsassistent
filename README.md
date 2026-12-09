@@ -11,8 +11,8 @@ Weitere folgen: Termine & Meetings, E-Mail, Abos & Reisen.
 
 ## Installation in 3 Schritten
 
-1. ZIP-Datei des Assistenten von der [Releases-Seite](https://github.com/IndrikBoreale/alltagsassistent/releases/latest) herunterladen.
-2. In Claude unter Einstellungen den Skill hochladen.
+1. ZIP-Datei des Assistenten von der [Releases-Seite](https://github.com/IndrikBoreale/alltagsassistent/releases/latest) herunterladen. Nimm die ZIP-Datei, die nach dem Assistenten benannt ist (z. B. `menueplan-erstellen`), nicht die Sammel-ZIP.
+2. In Claude unter Einstellungen den Skill hochladen. Falls nötig, schalte dort „Codeausführung und Dateierstellung“ ein.
 3. Ausprobieren.
 
 Die ausführliche Anleitung mit allen Details steht in [docs/anleitung/installation.md](docs/anleitung/installation.md).

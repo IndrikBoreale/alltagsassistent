@@ -10,10 +10,13 @@ shared = ['^\.github/workflows/ci\.yml$', '^scripts/(check\.(sh|ps1|py)|check_si
 # (or a `shared` file changed). `steps` are [name, folder, command...]; they run in order.
 [[check.areas]]
 name = "skills"
-paths = ['^skills/', '^scripts/', '^tests/', '^README\.md$', '^docs/']
+paths = ['^skills/', '^scripts/', '^tests/', '^README\.md$', '^docs/', '^\.claude-plugin/', '^\.github/']
 steps = [
+  ["plugin_json", ".", "python", "-c", "import json;json.load(open('.claude-plugin/plugin.json'));json.load(open('.claude-plugin/marketplace.json'))"],
   ["unittest", ".", "python", "-m", "unittest", "discover", "-s", "tests", "-q"],
   ["check_skills", ".", "python", "scripts/check_skills.py"],
+  ["check_size", ".", "python", "scripts/check_size.py"],
+  ["release_check", ".", "python", "scripts/release.py", "check"],
 ]
 
 [size]

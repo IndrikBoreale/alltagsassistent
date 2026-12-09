@@ -7,7 +7,7 @@
     {
       "name": "alltagsassistent",
       "source": "./",
-      "description": "Kostenlose Alltagsassistenten für Claude: Menüplan, Einkauf, Termine, E-Mail, Abos und Reisen – immer mit Bestätigung, bevor etwas gesendet oder gebucht wird."
+      "description": "Kostenlose Alltagsassistenten für Claude: Menüplan und Einkaufsliste – weitere Assistenten folgen. Immer mit Bestätigung, bevor etwas gesendet oder gebucht wird."
     }
   ]
 }
