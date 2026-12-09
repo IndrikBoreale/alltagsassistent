@@ -1,13 +1,14 @@
 # Alltagsassistent
 
-Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claude-App, die dir beim Alltag helfen: Essen planen, einkaufen und mehr. Du schreibst ganz normal mit Claude, die Assistenten übernehmen die Fleißarbeit. Nichts wird ohne dein „Ja“ gesendet, gebucht oder bezahlt.
+Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claude-App, die dir beim Alltag helfen: Essen planen, einkaufen, Papierkram verstehen und mehr. Du schreibst ganz normal mit Claude, die Assistenten übernehmen die Fleißarbeit. Nichts wird ohne dein „Ja“ gesendet, gebucht oder bezahlt.
 
 ## Assistenten
 
 - `menueplan-erstellen` – plant dein Essen für eine Woche als Tabelle und merkt sich deine Vorlieben. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
 - `einkaufsliste` – macht aus deinem Essensplan eine Einkaufsliste nach Supermarkt-Abteilungen und zieht ab, was du schon da hast. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
+- `brief-erklaeren` – erklärt Briefe von Amt, Versicherung oder Vermieter in einfacher Sprache, findet Fristen und entwirft eine Antwort. Siehe [Anleitung](docs/anleitung/brief-erklaeren.md).
 
-Weitere folgen: Termine & Meetings, E-Mail, Abos & Reisen.
+Weitere folgen: Abos & Verträge, Einstieg in die KI, Resteküche, Reisen und Familienkalender.
 
 ## Installation in 3 Schritten
 

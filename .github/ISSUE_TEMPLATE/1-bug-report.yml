@@ -13,6 +13,7 @@ body:
       options:
         - menueplan-erstellen
         - einkaufsliste
+        - brief-erklaeren
         - anderer
     validations:
       required: true
