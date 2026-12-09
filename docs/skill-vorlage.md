@@ -2,7 +2,7 @@
 
 Kopiere das Skelett nach `skills/<name>/SKILL.md` und `skills/<name>/tests.md` und ersetze alles in `<...>`. Der Ordnername ist der Skill-Name: nur Kleinbuchstaben, Ziffern und Bindestriche, ohne Umlaute (z. B. `menueplan-erstellen`).
 
-Englische Skills liegen in `en/skills/<name>/`, sind englisch geschrieben und haben statt `## Grundregeln` den Block `## Ground rules`. Eine englische Vorlage folgt mit den ersten englischen Skills.
+Englische Skills liegen in `en/skills/<name>/`, sind englisch geschrieben und haben statt `## Grundregeln` den Block `## Ground rules`. Die englische Vorlage steht in [skill-template.md](skill-template.md).
 
 ## Schreibregeln
 
