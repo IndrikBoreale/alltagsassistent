@@ -7,8 +7,9 @@ Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claud
 - `menueplan-erstellen` – plant dein Essen für eine Woche als Tabelle und merkt sich deine Vorlieben. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
 - `einkaufsliste` – macht aus deinem Essensplan eine Einkaufsliste nach Supermarkt-Abteilungen und zieht ab, was du schon da hast. Siehe [Anleitung](docs/anleitung/menueplan-und-einkauf.md).
 - `brief-erklaeren` – erklärt Briefe von Amt, Versicherung oder Vermieter in einfacher Sprache, findet Fristen und entwirft eine Antwort. Siehe [Anleitung](docs/anleitung/brief-erklaeren.md).
+- `abos-und-vertraege` – sammelt deine Abos und Verträge in einer Tabelle mit Kosten und Kündigungsterminen, zeigt Sparmöglichkeiten und entwirft Kündigungen. Siehe [Anleitung](docs/anleitung/abos-und-vertraege.md).
 
-Weitere folgen: Abos & Verträge, Einstieg in die KI, Resteküche, Reisen und Familienkalender.
+Weitere folgen: Einstieg in die KI, Resteküche, Reisen und Familienkalender.
 
 ## Installation in 3 Schritten
 
