@@ -6,6 +6,12 @@ them by hand in feature PRs.
 
 <!-- releases -->
 
+## 0.5.0 (2026-12-09)
+
+### Features
+
+- Add English leftovers, trip-planner, subscriptions and ai-getting-started skills (PR #32)
+
 ## 0.4.0 (2026-12-09)
 
 ### Features
