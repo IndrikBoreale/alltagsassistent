@@ -1,5 +1,7 @@
 # Alltagsassistent
 
+*English speakers: see [Everyday Assistant (English)](#english) below.*
+
 Der Alltagsassistent ist eine kostenlose Sammlung von Assistenten für die Claude-App, die dir beim Alltag helfen: Essen planen, einkaufen, Papierkram verstehen und mehr. Du schreibst ganz normal mit Claude, die Assistenten übernehmen die Fleißarbeit. Nichts wird ohne dein „Ja“ gesendet, gebucht oder bezahlt.
 
 ## Assistenten
@@ -29,6 +31,20 @@ Der Alltagsassistent wird ohne jede Gewähr bereitgestellt. Prüfe jeden Entwurf
 
 ---
 
+<a id="english"></a>
+## Everyday Assistant (English)
+
+Everyday Assistant is the English edition: free assistants for the Claude app that take care of everyday chores. You chat with Claude as usual; the assistants do the legwork. Nothing is sent, booked or paid for without your "yes". Assistants that only make sense in Germany (official letters, German contracts) are available in German only.
+
+- `meal-plan` – plans your dinners for a week as a table and remembers your preferences. See the [guide](en/docs/guide/meal-plan-and-shopping.md).
+- `shopping-list` – turns your meal plan into a shopping list sorted by store aisle and takes off what you already have. See the [guide](en/docs/guide/meal-plan-and-shopping.md).
+
+**Install in 3 steps:** download the assistant's ZIP file starting with `everyday-assistant-` from the [releases page](https://github.com/IndrikBoreale/alltagsassistent/releases/latest) (one file per assistant, not the collection ZIP), upload it in Claude under Settings, then try it. All details: [installation guide](en/docs/guide/installation.md).
+
+The project has no server of its own and collects nothing; Anthropic's privacy policy applies to Claude itself. Provided without any warranty: check every draft before you confirm it. License: [MIT](LICENSE).
+
+---
+
 ## For contributors (English)
 
-This repository follows the starter-kit rules in [CLAUDE.md](CLAUDE.md). Run the local checks with `python scripts/check.py`. Add new skills with the `new-skill` skill and [docs/skill-vorlage.md](docs/skill-vorlage.md). Releases are described in [docs/releasing.md](docs/releasing.md). The English skill set (`en/`, plugin `everyday-assistant`) is described in [docs/features/multilingual.md](docs/features/multilingual.md). See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+This repository follows the starter-kit rules in [CLAUDE.md](CLAUDE.md). Run the local checks with `python scripts/check.py`. Add new skills with the `new-skill` skill and [docs/skill-vorlage.md](docs/skill-vorlage.md) (German) or [docs/skill-template.md](docs/skill-template.md) (English). Releases are described in [docs/releasing.md](docs/releasing.md). The English skill set (`en/`, plugin `everyday-assistant`) is described in [docs/features/multilingual.md](docs/features/multilingual.md). See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
