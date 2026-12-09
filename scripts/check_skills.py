@@ -12,6 +12,7 @@ from pathlib import Path
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_DESCRIPTION = 1024
 MAX_SKILL_BYTES = 15000
+BLOCK_SCALAR_RE = re.compile(r"^[>|][+-]?$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "#")
 
@@ -50,6 +51,9 @@ def check_skill(skill_dir: Path) -> list[str]:
         errors.append(f"{folder}: SKILL.md frontmatter: {exc}")
         fm = None
     if fm is not None:
+        for key in ("name", "description"):
+            if BLOCK_SCALAR_RE.match(fm.get(key, "")):
+                errors.append(f"{folder}: {key}: only single-line values supported")
         name = fm.get("name", "")
         if not NAME_RE.match(name):
             errors.append(
@@ -104,16 +108,19 @@ def check_links(root: Path) -> list[str]:
 def check_repo(root: Path) -> list[str]:
     errors: list[str] = []
     skills_dir = root / "skills"
-    skills = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
+    skills = sorted(
+        p for p in skills_dir.iterdir() if p.is_dir() and not p.name.startswith(".")
+    ) if skills_dir.is_dir() else []
     readme = root / "README.md"
     readme_text = _read(readme) if readme.is_file() else ""
     anleitung = root / "docs" / "anleitung"
     anleitung_text = "\n".join(_read(p) for p in sorted(anleitung.rglob("*.md"))) if anleitung.is_dir() else ""
     for skill in skills:
         errors.extend(check_skill(skill))
-        if skill.name not in readme_text:
+        name_re = re.compile(rf"(?<![a-z0-9-]){re.escape(skill.name)}(?![a-z0-9-])")
+        if not name_re.search(readme_text):
             errors.append(f"{skill.name}: not listed in README.md")
-        if skill.name not in anleitung_text:
+        if not name_re.search(anleitung_text):
             errors.append(f"{skill.name}: not mentioned in docs/anleitung/")
     errors.extend(check_links(root))
     return errors

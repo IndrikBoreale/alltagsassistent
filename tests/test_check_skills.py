@@ -67,6 +67,16 @@ class SkillTests(unittest.TestCase):
         errors = check_skills.check_skill(d)
         self.assertTrue(any("description" in e for e in errors), errors)
 
+    def test_block_scalar_description_rejected(self):
+        for marker in (">", "|", ">-", "|+"):
+            d = self.tmp / f"t{abs(hash(marker))}" / "good-skill"
+            d.parent.mkdir()
+            d = self.make_skill(text=skill_md(description=marker), base=d.parent)
+            errors = check_skills.check_skill(d)
+            self.assertTrue(
+                any("single-line" in e and "description" in e for e in errors), (marker, errors)
+            )
+
     def test_missing_grundregeln(self):
         d = self.make_skill(text=skill_md(body="Kein Block.\n"))
         errors = check_skills.check_skill(d)
@@ -120,6 +130,16 @@ class RepoTests(unittest.TestCase):
         errors = check_skills.check_repo(self.root)
         self.assertTrue(any("good-skill" in e and "README" in e for e in errors), errors)
 
+    def test_name_prefix_is_not_a_match(self):
+        self.build(readme="# R\n\n- good-skill-extra\n")
+        errors = check_skills.check_repo(self.root)
+        self.assertTrue(any("good-skill" in e and "README" in e for e in errors), errors)
+
+    def test_hidden_skill_dirs_ignored(self):
+        self.build()
+        (self.root / "skills" / ".DS_Store").mkdir()
+        self.assertEqual(check_skills.check_repo(self.root), [])
+
     def test_skill_not_in_anleitung(self):
         self.build(anleitung="nichts\n")
         errors = check_skills.check_repo(self.root)
@@ -141,7 +161,7 @@ class RepoTests(unittest.TestCase):
         self.build(anleitung="good-skill\n\n[ok](start.md) [bad](weg.md)\n")
         errors = check_skills.check_repo(self.root)
         self.assertEqual(len([e for e in errors if "weg.md" in e]), 1, errors)
-        self.assertFalse(any("(start.md)" in e or "'start.md'" in e for e in errors), errors)
+        self.assertFalse(any(e.endswith("link start.md") for e in errors), errors)
 
     def test_broken_link_without_skills(self):
         self.build(readme="[x](docs/fehlt.md)\n", with_skill=False)
