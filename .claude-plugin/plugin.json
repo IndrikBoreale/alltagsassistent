@@ -1,6 +1,6 @@
 {
   "name": "alltagsassistent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kostenlose Alltagsassistenten für Claude: Menüplan, Einkaufsliste, Behördenbriefe verstehen sowie Abos und Verträge im Blick. Immer mit Bestätigung, bevor etwas gesendet oder gebucht wird.",
   "author": {
     "name": "IndrikBoreale"

@@ -6,6 +6,12 @@ them by hand in feature PRs.
 
 <!-- releases -->
 
+## 0.3.0 (2026-12-09)
+
+### Features
+
+- [2/2] Add English meal-plan and shopping-list skills (PR #22)
+
 ## 0.2.0 (2026-12-09)
 
 ### Features
