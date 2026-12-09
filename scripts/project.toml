@@ -10,9 +10,9 @@ shared = ['^\.github/workflows/ci\.yml$', '^scripts/(check\.(sh|ps1|py)|check_si
 # (or a `shared` file changed). `steps` are [name, folder, command...]; they run in order.
 [[check.areas]]
 name = "skills"
-paths = ['^skills/', '^scripts/', '^tests/', '^README\.md$', '^docs/', '^\.claude-plugin/', '^\.github/']
+paths = ['^skills/', '^en/', '^scripts/', '^tests/', '^README\.md$', '^docs/', '^\.claude-plugin/', '^\.github/']
 steps = [
-  ["plugin_json", ".", "python", "-c", "import json;json.load(open('.claude-plugin/plugin.json'));json.load(open('.claude-plugin/marketplace.json'))"],
+  ["plugin_json", ".", "python", "-c", "import json;json.load(open('.claude-plugin/plugin.json'));json.load(open('.claude-plugin/marketplace.json'));json.load(open('en/.claude-plugin/plugin.json'))"],
   ["unittest", ".", "python", "-m", "unittest", "discover", "-s", "tests", "-q"],
   ["check_skills", ".", "python", "scripts/check_skills.py"],
   ["check_size", ".", "python", "scripts/check_size.py"],
@@ -21,7 +21,7 @@ steps = [
 
 [size]
 # PR size in "logic lines": added + deleted lines in these paths, minus `tests` and `other`.
-logic = ['^skills/.*/SKILL\.md$']
+logic = ['^skills/.*/SKILL\.md$', '^en/skills/.*/SKILL\.md$']
 tests = ['(^|/)tests?/', '\.test\.[jt]sx?$', '\.spec\.[jt]sx?$', '(^|/)e2e/']
 other = ['/(i18n|locales|prompts|migrations)/']
 # Bands: up to `one_pr` one PR; up to `review_guide` add a review guide; above, split.
@@ -30,7 +30,7 @@ review_guide = 900
 
 # Source file size limit (scripts/check_size.py). Bytes counted with LF line endings.
 max_bytes = 15000
-roots = ['skills', 'scripts']
+roots = ['skills', 'en', 'scripts']
 extensions = ['.py', '.md']
 skip_dirs = ['node_modules', '.venv', '__pycache__', 'dist', 'build', '.pytest_cache', '.ruff_cache']
 skip_files = []
@@ -39,7 +39,7 @@ allowlist = []
 
 # Changed file -> document that may need an update. Hints only, never fail.
 [[docs_hints]]
-pattern = '^skills/'
+pattern = '^(en/)?skills/'
 doc = "README.md"
 why = "skill added or renamed: skill list"
 
@@ -54,6 +54,7 @@ first_release = "0.1.0"
 branch = "release/next"
 version_files = [
   { path = ".claude-plugin/plugin.json", pattern = '^(  "version": ")([^"]+)(")' },
+  { path = "en/.claude-plugin/plugin.json", pattern = '^(  "version": ")([^"]+)(")' },
 ]
 # Shell commands run after the version files are written (lock files carry the version too).
 post_bump = []

@@ -15,6 +15,11 @@ MAX_SKILL_BYTES = 15000
 BLOCK_SCALAR_RE = re.compile(r"^[>|][+-]?$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "#")
+# Skill sets: (skills folder, required ground-rules heading, user-guide folder).
+SKILL_SETS = (
+    ("skills", "Grundregeln", "docs/anleitung"),
+    ("en/skills", "Ground rules", "en/docs/guide"),
+)
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -35,7 +40,7 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     raise ValueError("unterminated frontmatter")
 
 
-def check_skill(skill_dir: Path) -> list[str]:
+def check_skill(skill_dir: Path, heading: str = "Grundregeln") -> list[str]:
     folder = skill_dir.name
     errors: list[str] = []
     skill_md = skill_dir / "SKILL.md"
@@ -68,8 +73,8 @@ def check_skill(skill_dir: Path) -> list[str]:
             errors.append(
                 f"{folder}: description has {len(description)} characters, max {MAX_DESCRIPTION}"
             )
-    if not re.search(r"^## Grundregeln\s*$", text, re.MULTILINE):
-        errors.append(f"{folder}: SKILL.md is missing the heading '## Grundregeln'")
+    if not re.search(rf"^## {re.escape(heading)}\s*$", text, re.MULTILINE):
+        errors.append(f"{folder}: SKILL.md is missing the heading '## {heading}'")
     if not (skill_dir / "tests.md").is_file():
         errors.append(f"{folder}: tests.md is missing")
     return errors
@@ -84,10 +89,19 @@ def _doc_files(root: Path) -> list[Path]:
     readme = root / "README.md"
     if readme.is_file():
         files.append(readme)
-    anleitung = root / "docs" / "anleitung"
-    if anleitung.is_dir():
-        files.extend(sorted(anleitung.rglob("*.md")))
+    for _, _, guide in SKILL_SETS:
+        files.extend(_guide_files(root / guide))
     return files
+
+
+def _guide_files(guide: Path) -> list[Path]:
+    return sorted(guide.rglob("*.md")) if guide.is_dir() else []
+
+
+def _skill_dirs(skills_dir: Path) -> list[Path]:
+    if not skills_dir.is_dir():
+        return []
+    return sorted(p for p in skills_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
 
 
 def check_links(root: Path) -> list[str]:
@@ -107,21 +121,17 @@ def check_links(root: Path) -> list[str]:
 
 def check_repo(root: Path) -> list[str]:
     errors: list[str] = []
-    skills_dir = root / "skills"
-    skills = sorted(
-        p for p in skills_dir.iterdir() if p.is_dir() and not p.name.startswith(".")
-    ) if skills_dir.is_dir() else []
     readme = root / "README.md"
     readme_text = _read(readme) if readme.is_file() else ""
-    anleitung = root / "docs" / "anleitung"
-    anleitung_text = "\n".join(_read(p) for p in sorted(anleitung.rglob("*.md"))) if anleitung.is_dir() else ""
-    for skill in skills:
-        errors.extend(check_skill(skill))
-        name_re = re.compile(rf"(?<![a-z0-9-]){re.escape(skill.name)}(?![a-z0-9-])")
-        if not name_re.search(readme_text):
-            errors.append(f"{skill.name}: not listed in README.md")
-        if not name_re.search(anleitung_text):
-            errors.append(f"{skill.name}: not mentioned in docs/anleitung/")
+    for skills_folder, heading, guide in SKILL_SETS:
+        guide_text = "\n".join(_read(p) for p in _guide_files(root / guide))
+        for skill in _skill_dirs(root / skills_folder):
+            errors.extend(check_skill(skill, heading))
+            name_re = re.compile(rf"(?<![a-z0-9-]){re.escape(skill.name)}(?![a-z0-9-])")
+            if not name_re.search(readme_text):
+                errors.append(f"{skill.name}: not listed in README.md")
+            if not name_re.search(guide_text):
+                errors.append(f"{skill.name}: not mentioned in {guide}/")
     errors.extend(check_links(root))
     return errors
 

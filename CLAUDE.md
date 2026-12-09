@@ -3,6 +3,7 @@
 ## Language
 - Everything in the repository and on GitHub is in English: docs, PR titles and descriptions, review comments, commit messages, technical notes.
 - Exception (German, for non-technical users): skill bodies `skills/*/SKILL.md`, `skills/*/tests.md`, `docs/anleitung/`, the user part of `README.md` and the issue templates.
+- Two skill sets: German (`skills/`, plugin `alltagsassistent`) and English (`en/skills/`, plugin `everyday-assistant`, adapted for US/UK). A generic skill exists in both; a country-specific one (e.g. `brief-erklaeren`) only in its country's language.
 
 ## Git and pull requests
 - Never commit or push to `main`. Every change goes through its own branch and a pull request.
@@ -47,7 +48,8 @@
 ## Where code lives
 Look there first:
 - Skills: `skills/<name>/SKILL.md`, their tests `skills/<name>/tests.md`.
-- User guide (German): `docs/anleitung/`.
-- Plugin files: `.claude-plugin/` (`plugin.json`, `marketplace.json`).
+- English skills: `en/skills/<name>/SKILL.md` + `tests.md` (heading `## Ground rules`).
+- User guide (German): `docs/anleitung/`. English guide: `en/docs/guide/`.
+- Plugin files: `.claude-plugin/` (`plugin.json`, `marketplace.json`), English plugin `en/.claude-plugin/plugin.json`.
 - Checker `scripts/check_skills.py`, packager `scripts/package_skills.py`.
 - Python tests: `tests/`.
