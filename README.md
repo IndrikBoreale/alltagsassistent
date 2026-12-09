@@ -37,10 +37,14 @@ Der Alltagsassistent wird ohne jede Gewähr bereitgestellt. Prüfe jeden Entwurf
 <a id="english"></a>
 ## Everyday Assistant (English)
 
-Everyday Assistant is the English edition: free assistants for the Claude app that take care of everyday chores. You chat with Claude as usual; the assistants do the legwork. Nothing is sent, booked or paid for without your "yes". Assistants that only make sense in Germany (official letters, German contracts) are available in German only.
+Everyday Assistant is the English edition: free assistants for the Claude app that take care of everyday chores. You chat with Claude as usual; the assistants do the legwork. Nothing is sent, booked or paid for without your "yes". Assistants that only make sense in Germany (explaining official German letters) are available in German only.
 
 - `meal-plan` – plans your dinners for a week as a table and remembers your preferences. See the [guide](en/docs/guide/meal-plan-and-shopping.md).
 - `shopping-list` – turns your meal plan into a shopping list sorted by store aisle and takes off what you already have. See the [guide](en/docs/guide/meal-plan-and-shopping.md).
+- `leftovers` – suggests two or three dishes from what's left in your fridge (typed or as a photo) and gives you the recipe. See the [guide](en/docs/guide/meal-plan-and-shopping.md).
+- `trip-planner` – plans a trip with a day-by-day itinerary, budget estimate and packing list; never books anything. See the [guide](en/docs/guide/trip-planner.md).
+- `subscriptions` – lists your subscriptions and contracts with costs and cancel-by dates, shows ways to save and drafts cancellation letters. See the [guide](en/docs/guide/subscriptions.md).
+- `ai-getting-started` – for people new to AI: what Claude can do in your everyday life, how to ask well, and where the limits are. See the [guide](en/docs/guide/ai-getting-started.md).
 
 **Install in 3 steps:** download the assistant's ZIP file starting with `everyday-assistant-` from the [releases page](https://github.com/IndrikBoreale/alltagsassistent/releases/latest) (one file per assistant, not the collection ZIP), upload it in Claude under Settings, then try it. All details: [installation guide](en/docs/guide/installation.md).
 

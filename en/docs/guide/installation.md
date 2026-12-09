@@ -1,6 +1,6 @@
 # Installation
 
-Back to the [start page](../../../README.md#english). Next: the guide to [meal planning and shopping](meal-plan-and-shopping.md).
+Back to the [start page](../../../README.md#english). Next: the guides to [meal planning, shopping and leftovers](meal-plan-and-shopping.md), the [trip planner](trip-planner.md), [subscriptions](subscriptions.md) and [getting started with AI](ai-getting-started.md).
 
 <!-- Screenshots the owner still needs to add (one per step):
 1. Releases page with the list of ZIP files.
