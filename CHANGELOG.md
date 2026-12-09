@@ -5,3 +5,9 @@ All notable changes. Versions follow semantic versioning as described in
 them by hand in feature PRs.
 
 <!-- releases -->
+
+## 0.1.0 (2026-12-09)
+
+### Features
+
+- Bring v0.1 slices 2-5 to main (skills, checker, docs) (PR #12)
