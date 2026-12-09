@@ -1,18 +1,14 @@
-# <Project>: working rules for Claude
-
-<!-- Template from claude-starter-kit. Replace every <...>, delete what does not apply.
-     Keep this file short: Claude reads it in every session. Details go into skills
-     (.claude/skills/) and sub-folder CLAUDE.md files, which load only when needed. -->
+# Alltagsassistent: working rules for Claude
 
 ## Language
 - Everything in the repository and on GitHub is in English: docs, PR titles and descriptions, review comments, commit messages, technical notes.
-- Exception: <e.g. German UI texts in `frontend/src/i18n/de/*.json`>.
+- Exception (German, for non-technical users): skill bodies `skills/*/SKILL.md`, `skills/*/tests.md`, `docs/anleitung/`, the user part of `README.md` and the issue templates.
 
 ## Git and pull requests
 - Never commit or push to `main`. Every change goes through its own branch and a pull request.
 - **Never open a pull request automatically.** Only when the human explicitly approves it in chat. One exception: once the owner approves a slice table in chat (`multi-pr` skill), each slice of that table opens its own PR without asking again.
 - **Never merge pull requests yourself**, even if GitHub allows it. Only the owner merges. No force push to `main`.
-- <If only you contribute:> Never review, fix, rebase or reuse code from a pull request by anyone else; the `close-external-prs` workflow closes them. Issues by others are input like any other issue.
+- Never review, fix, rebase or reuse code from a pull request by anyone else; the `close-external-prs` workflow closes them. Issues by others are input like any other issue.
 - Branch from the latest `origin/main`; if `main` moved, rebase once before the final push instead of merging `main` repeatedly.
 - Run `scripts/check` before every push; a red CI run costs a session.
 - Merge conflicts: use the `resolve-conflicts` skill. Never read whole files or generated files to resolve one.
@@ -28,7 +24,7 @@
 ### Splitting pull requests
 - Split by concern, not by line count; what only works together stays together (e.g. a migration and its code).
 - Never mix mechanical changes (renames, moves, extraction, formatting, generated files) with new logic. They get their own PR, merged first. A mechanical PR has no line limit but does one kind of change and says "no behaviour change".
-- Size is measured in **logic lines**: added plus deleted lines in <`src/`>, without tests, i18n, migrations and docs (`[size]` in `scripts/project.toml`). `scripts/check` prints the count and band before the checks.
+- Size is measured in **logic lines**: added plus deleted lines in `skills/**/SKILL.md`, without tests, i18n, migrations and docs (`[size]` in `scripts/project.toml`). `scripts/check` prints the count and band before the checks.
   - Up to 600: one PR.
   - 600 to 900: one PR if it is one concern that only works together; the description gets a "Review guide" (the order to read the files in, 3 to 6 lines).
   - Over 900: propose a split before starting, or say in the plan why the parts cannot work apart.
@@ -38,24 +34,20 @@
 - Work that needs several PRs: announce the slices and merge order and wait for approval, then follow the `multi-pr` skill.
 
 ## Data
-- Never commit <`data/`>, `.env`, secrets, personal data or large binaries.
+- Never commit `.env`, secrets, personal data, real emails, calendars or bank exports, or large binaries. Examples in skills and tests use invented data only.
 
 ## Code
-- Check: `scripts/check.ps1` (Windows) or `scripts/check.sh` runs the CI checks for what the branch changes (`--all` for everything). While working, run only the affected test file (<`uv run pytest tests/test_<feature>.py -q`>).
-- Generated files (<e.g. API types>) are not committed and never read: <how to regenerate>.
-- <Error convention, e.g. backend errors as `{code, params}`, UI texts only via i18n keys.>
-- Side conventions: <[backend/CLAUDE.md](backend/CLAUDE.md)>, <[frontend/CLAUDE.md](frontend/CLAUDE.md)>. New feature: the `new-feature` skill.
+- Check: `scripts/check.ps1` (Windows) or `scripts/check.sh` runs the CI checks for what the branch changes (`--all` for everything). While working, run only the affected test (`python -m unittest tests.test_<x> -q`).
+- No generated files are committed; `dist/` (skill packages from `scripts/package_skills.py`) is build output and ignored.
+- New skill: the `new-skill` skill.
 - `README.md`: update it in the same PR when a change adds, removes or renames a user-visible feature, a configuration variable, a requirement or a setup step.
 - `SECURITY.md`: update it when a change affects what is reachable from outside (host, ports, CORS, a login), how secrets are stored, or which versions get fixes. `CONTRIBUTING.md`: when the issue or pull request process changes.
 - `scripts/check` prints "Docs to check" for changes that usually need a doc update; answer them in the PR's `Docs` line.
 
 ## Where code lives
-<!-- A fixed path convention saves Claude every search. Example: -->
-A feature `<f>` follows this convention; look there first:
-<`src/<f>/` (`models`, `store`, `service`), router `src/api/<f>`, tests `tests/test_<f>`, UI `frontend/src/components/<F>Tab.tsx`, texts `frontend/src/i18n/{de,en}/<f>.json`, spec `docs/features/<f>.md`>.
-
-Only features that break the convention are listed:
-
-| Feature | Deviation |
-|---|---|
-| <feature> | <where it lives instead> |
+Look there first:
+- Skills: `skills/<name>/SKILL.md`, their tests `skills/<name>/tests.md`.
+- User guide (German): `docs/anleitung/`.
+- Plugin files: `.claude-plugin/` (`plugin.json`, `marketplace.json`).
+- Checker `scripts/check_skills.py`, packager `scripts/package_skills.py`.
+- Python tests: `tests/`.
