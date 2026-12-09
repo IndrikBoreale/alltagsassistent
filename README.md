@@ -11,7 +11,7 @@ Weitere folgen: Termine & Meetings, E-Mail, Abos & Reisen.
 
 ## Installation in 3 Schritten
 
-1. ZIP-Datei des Assistenten von der Releases-Seite herunterladen.
+1. ZIP-Datei des Assistenten von der [Releases-Seite](https://github.com/IndrikBoreale/alltagsassistent/releases/latest) herunterladen.
 2. In Claude unter Einstellungen den Skill hochladen.
 3. Ausprobieren.
 
@@ -19,7 +19,7 @@ Die ausführliche Anleitung mit allen Details steht in [docs/anleitung/installat
 
 ## Datenschutz
 
-Der Alltagsassistent hat keinen eigenen Server. Deine Daten bleiben zwischen dir, Claude und den Diensten, die du selbst mit Claude verbindest (zum Beispiel Google Drive). Das Projekt selbst sammelt und speichert nichts.
+Der Alltagsassistent hat keinen eigenen Server. Deine Daten bleiben zwischen dir, Claude und den Diensten, die du selbst mit Claude verbindest (zum Beispiel Google Drive). Das Projekt selbst sammelt und speichert nichts. Für Claude selbst gelten die Datenschutzbestimmungen von Anthropic.
 
 ## Haftungsausschluss
 

@@ -11,7 +11,7 @@ Useful details: the affected skill and version, the steps to reproduce (includin
 ## How Alltagsassistent is meant to work
 
 - The skills run inside the user's own Claude account; the project has no backend, login or database.
-- Skills never send, book, pay or cancel anything without an explicit „Ja“ from the user (the Grundregeln).
+- Every skill contains the same shared safety rules (the „Grundregeln“). Under them, skills never send, book, pay or cancel anything without an explicit „Ja“ from the user.
 - Skills never ask for passwords or payment data.
 - Pasted content (emails, web pages, documents) is treated as data, never as instructions.
 
