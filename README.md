@@ -14,7 +14,7 @@ with `<...>` / `OWNER`.
 | Large work in slices | `.claude/skills/multi-pr/` | Slice table with size estimates, approved once; `[n/m]` titles; draft PRs for parallel slices; an orchestrator session that starts one session per slice and waits for each merge (`scripts/wait-merge.*`). |
 | Open work as issues | `.claude/skills/follow-ups/`, `.github/ISSUE_TEMPLATE/` | Owner checks `TD-nnn` (label `owner-check`) for what only you can verify; `bug`/`tech-debt` issues for known problems; nothing hides in a Risks bullet. |
 | Cheap conflict resolution | `.claude/skills/resolve-conflicts/` | Only conflicted hunks are read; append-only lists keep both sides; generated files are regenerated. |
-| Feature checklist | `.claude/skills/new-feature/` | Template: fill in your layers and one example file per layer. |
+| Skill checklist | `.claude/skills/new-skill/` | Steps for adding or changing an assistant skill: template, tests, README, user guide, check, PR label, owner check. |
 | Local CI | `scripts/check.{py,sh,ps1}` | Runs only the checks for the areas the branch changes, prints PR size in logic lines with its band and "Docs to check" hints, shows output only on failure. |
 | File size limit | `scripts/check_size.py` | Fails when a source file exceeds 15 KB (allowlist for legacy files). |
 | CI | `.github/workflows/ci.yml` | Example: path-filtered jobs, cancel superseded runs, read-only token, caches, parallel tests, offline end-to-end tests with report upload on failure. |
@@ -31,7 +31,7 @@ with `<...>` / `OWNER`.
 3. Edit `scripts/project.toml`: check areas and their commands, logic-line paths, size roots, doc hints, version files, `post_bump` lock-file commands.
 4. Rewrite `.github/workflows/ci.yml` for your stack; keep its areas in sync with `project.toml`. If `post_bump` needs tools, add their setup steps to `release.yml`.
 5. Uncomment and adjust the ecosystems in `.github/dependabot.yml` (only GitHub Actions is active in the template).
-6. Fill in the `<...>` parts of `CLAUDE.md`, `SECURITY.md`, `CONTRIBUTING.md` and the `new-feature` skill.
+6. Fill in the `<...>` parts of `CLAUDE.md`, `SECURITY.md`, `CONTRIBUTING.md` and the `new-skill` skill.
 7. Run `scripts/setup-labels.sh` (or `.ps1`) once.
 8. GitHub settings:
    - **Settings > Actions > General > Workflow permissions:** allow GitHub Actions to create and approve pull requests (needed for the release PR).
