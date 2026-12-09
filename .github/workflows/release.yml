@@ -41,12 +41,13 @@ jobs:
           if [ "${status%% *}" = tag ]; then
             version=${status#tag }
             python3 scripts/release.py notes "$version" > "$RUNNER_TEMP/notes.md"
-            gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" \
-              --notes-file "$RUNNER_TEMP/notes.md"
+            # Package first: if it fails, the step stops before any tag or release exists,
+            # so a re-run retries the whole release instead of leaving one without ZIPs.
             python3 scripts/package_skills.py dist "$version"
-            if compgen -G "dist/*.zip" >/dev/null; then
-              gh release upload "v$version" dist/*.zip --clobber
-            fi
+            shopt -s nullglob
+            assets=(dist/*.zip)
+            gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" \
+              --notes-file "$RUNNER_TEMP/notes.md" "${assets[@]}"
           fi
           git fetch --tags --force
 
