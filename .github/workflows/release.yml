@@ -44,7 +44,9 @@ jobs:
             gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" \
               --notes-file "$RUNNER_TEMP/notes.md"
             python3 scripts/package_skills.py dist "$version"
-            gh release upload "v$version" dist/*.zip --clobber
+            if compgen -G "dist/*.zip" >/dev/null; then
+              gh release upload "v$version" dist/*.zip --clobber
+            fi
           fi
           git fetch --tags --force
 
